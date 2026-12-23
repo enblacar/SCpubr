@@ -6,7 +6,7 @@
     # Consult the full documentation in https://enblacar.github.io/SCpubr-book/
 
     # Define your Seurat object.
-    sample <- readRDS(system.file("extdata/seurat_dataset_example.rds",
+    seurat_obj <- readRDS(system.file("extdata/seurat_dataset_example.rds",
                                   package = "SCpubr"))
 
     # Define your activities object.
@@ -14,7 +14,7 @@
                                               package = "SCpubr"))
 
     # General heatmap.
-    out <- SCpubr::do_PathwayActivityHeatmap(sample = sample,
+    out <- SCpubr::do_PathwayActivityHeatmap(sample = seurat_obj,
                                           activities = progeny_activities)
     p <- out$heatmaps$average_scores
     p

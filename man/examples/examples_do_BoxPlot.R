@@ -6,34 +6,34 @@
     # Consult the full documentation in https://enblacar.github.io/SCpubr-book/
 
     # Define your Seurat object.
-    sample <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
+    seurat_obj <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
 
     # Basic box plot.
-    p <- SCpubr::do_BoxPlot(sample = sample,
+    p <- SCpubr::do_BoxPlot(sample = seurat_obj,
                             feature = "nCount_RNA")
     p
 
     # Use silhouette style.
-    p <- SCpubr::do_BoxPlot(sample = sample,
+    p <- SCpubr::do_BoxPlot(sample = seurat_obj,
                             feature = "nCount_RNA",
                             use_silhouette = TRUE)
     p
 
     # Order by mean values.
-    p <- SCpubr::do_BoxPlot(sample = sample,
+    p <- SCpubr::do_BoxPlot(sample = seurat_obj,
                             feature = "nCount_RNA",
                             order = TRUE)
     p
 
     # Apply second grouping.
-    sample$orig.ident <- ifelse(sample$seurat_clusters %in% c("0", "1", "2", "3"), "A", "B")
-    p <- SCpubr::do_BoxPlot(sample = sample,
+    seurat_obj$orig.ident <- ifelse(seurat_obj$seurat_clusters %in% c("0", "1", "2", "3"), "A", "B")
+    p <- SCpubr::do_BoxPlot(sample = seurat_obj,
                             feature = "nCount_RNA",
                             split.by = "orig.ident")
     p
 
     # Apply statistical tests.
-    p <- SCpubr::do_BoxPlot(sample = sample,
+    p <- SCpubr::do_BoxPlot(sample = seurat_obj,
                             feature = "nCount_RNA",
                             group.by = "orig.ident",
                             use_test = TRUE,

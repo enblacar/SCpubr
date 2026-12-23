@@ -159,21 +159,21 @@ Create Bar Plots.
     # Consult the full documentation in https://enblacar.github.io/SCpubr-book/
 
     # Define your Seurat object.
-    sample <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
+    seurat_obj <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
 
     # Basic bar plot, horizontal.
-    p1 <- SCpubr::do_BarPlot(sample = sample,
+    p1 <- SCpubr::do_BarPlot(sample = seurat_obj,
                              group.by = "seurat_clusters",
                              legend.position = "none",
                              plot.title = "Number of cells per cluster")
 
     # Split by a second variable.
-    sample$modified_orig.ident <- sample(x = c("Sample_A", "Sample_B", "Sample_C"),
-                                         size = ncol(sample),
+    seurat_obj$modified_orig.ident <- sample(x = c("Sample_A", "Sample_B", "Sample_C"),
+                                         size = ncol(seurat_obj),
                                          replace = TRUE,
                                          prob = c(0.2, 0.7, 0.1))
 
-    p <- SCpubr::do_BarPlot(sample,
+    p <- SCpubr::do_BarPlot(seurat_obj,
                             group.by = "seurat_clusters",
                             split.by = "modified_orig.ident",
                             plot.title = "Number of cells per cluster in each sample",

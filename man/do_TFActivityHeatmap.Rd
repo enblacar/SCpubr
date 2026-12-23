@@ -170,7 +170,7 @@ Plot TF Activities from decoupleR using Dorothea prior knowledge.
     # Consult the full documentation in https://enblacar.github.io/SCpubr-book/
 
     # Define your Seurat object.
-    sample <- readRDS(system.file("extdata/seurat_dataset_example.rds",
+    seurat_obj <- readRDS(system.file("extdata/seurat_dataset_example.rds",
                                   package = "SCpubr"))
 
     # Define your activities object.
@@ -178,7 +178,7 @@ Plot TF Activities from decoupleR using Dorothea prior knowledge.
                                                package = "SCpubr"))
 
     # General heatmap.
-    out <- SCpubr::do_TFActivityHeatmap(sample = sample,
+    out <- SCpubr::do_TFActivityHeatmap(sample = seurat_obj,
                                      activities = dorothea_activities)
     p <- out$heatmaps$average_scores
     p

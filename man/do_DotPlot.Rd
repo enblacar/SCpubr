@@ -194,11 +194,11 @@ clustering of identities and features, and Z-score normalization.
     # Consult the full documentation in https://enblacar.github.io/SCpubr-book/
     
     # Define your Seurat object.
-    # sample <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
+    # seurat_obj <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
 
     # Basic Dot plot.
-    # genes <- rownames(sample)[1:14]
-    # p <- SCpubr::do_DotPlot(sample = sample,
+    # genes <- rownames(seurat_obj)[1:14]
+    # p <- SCpubr::do_DotPlot(sample = seurat_obj,
     #                        features = genes)
 
   } else if (base::isFALSE(value)){

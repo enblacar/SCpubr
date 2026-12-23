@@ -169,10 +169,10 @@ This function is based on the \pkg{ggalluvial} package. It allows you to generat
     # Consult the full documentation in https://enblacar.github.io/SCpubr-book/
 
     # Define your Seurat object.
-    sample <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
+    seurat_obj <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
 
     # Compute basic sankey plot.
-    p <- SCpubr::do_AlluvialPlot(sample = sample,
+    p <- SCpubr::do_AlluvialPlot(sample = seurat_obj,
                                  first_group = "orig.ident",
                                  last_group = "seurat_clusters")
 

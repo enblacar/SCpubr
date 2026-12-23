@@ -6,14 +6,14 @@
     # Consult the full documentation in https://enblacar.github.io/SCpubr-book/
 
     # Define your Seurat object.
-    sample <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
+    seurat_obj <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
 
     # Basic Nebulosa plot.
-    p <- SCpubr::do_NebulosaPlot(sample = sample,
+    p <- SCpubr::do_NebulosaPlot(sample = seurat_obj,
                                  features = "EPC1")
 
     # Compute joint density.
-    p <- SCpubr::do_NebulosaPlot(sample = sample,
+    p <- SCpubr::do_NebulosaPlot(sample = seurat_obj,
                                  features = c("EPC1", "TOX2"),
                                  joint = TRUE)
 

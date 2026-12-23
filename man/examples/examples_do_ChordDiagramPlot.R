@@ -6,15 +6,15 @@
     # Consult the full documentation in https://enblacar.github.io/SCpubr-book/
 
     # Define your Seurat object.
-    sample <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
+    seurat_obj <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
 
     # Basic chord diagram.
-    sample$assignment <- ifelse(sample$seurat_clusters %in% c("0", "4", "7"), "A", "B")
-    sample$assignment[sample$seurat_clusters %in% c("1", "2")] <- "C"
-    sample$assignment[sample$seurat_clusters %in% c("10", "5")] <- "D"
-    sample$assignment[sample$seurat_clusters %in% c("8", "9")] <- "E"
+    seurat_obj$assignment <- ifelse(seurat_obj$seurat_clusters %in% c("0", "4", "7"), "A", "B")
+    seurat_obj$assignment[seurat_obj$seurat_clusters %in% c("1", "2")] <- "C"
+    seurat_obj$assignment[seurat_obj$seurat_clusters %in% c("10", "5")] <- "D"
+    seurat_obj$assignment[seurat_obj$seurat_clusters %in% c("8", "9")] <- "E"
 
-    p <- SCpubr::do_ChordDiagramPlot(sample = sample,
+    p <- SCpubr::do_ChordDiagramPlot(sample = seurat_obj,
                                      from = "seurat_clusters",
                                      to = "assignment")
 
