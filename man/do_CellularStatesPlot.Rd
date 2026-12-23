@@ -201,16 +201,16 @@ This plots are based on the following publications:
     # Consult the full documentation in https://enblacar.github.io/SCpubr-book/
 
     # Define your Seurat object.
-    sample <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
+    seurat_obj <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
 
     # Define some gene sets to query. It has to be a named list.
-    gene_set <- list("A" = rownames(sample)[1:10],
-                     "B" = rownames(sample)[11:20],
-                     "C" = rownames(sample)[21:30],
-                     "D" = rownames(sample)[31:40])
+    gene_set <- list("A" = rownames(seurat_obj)[1:10],
+                     "B" = rownames(seurat_obj)[11:20],
+                     "C" = rownames(seurat_obj)[21:30],
+                     "D" = rownames(seurat_obj)[31:40])
 
     # Using two variables: A scatter plot X vs Y.
-    p <- SCpubr::do_CellularStatesPlot(sample = sample,
+    p <- SCpubr::do_CellularStatesPlot(sample = seurat_obj,
                                        input_gene_list = gene_set,
                                        x1 = "A",
                                        y1 = "B",
@@ -220,7 +220,7 @@ This plots are based on the following publications:
 
 
     # Using three variables. Figure from: https://www.nature.com/articles/nature20123.
-    p <- SCpubr::do_CellularStatesPlot(sample = sample,
+    p <- SCpubr::do_CellularStatesPlot(sample = seurat_obj,
                                        input_gene_list = gene_set,
                                        x1 = "A",
                                        y1 = "B",
@@ -231,7 +231,7 @@ This plots are based on the following publications:
 
 
     # Using four variables. Figure from: https://pubmed.ncbi.nlm.nih.gov/31327527/
-    p <- SCpubr::do_CellularStatesPlot(sample = sample,
+    p <- SCpubr::do_CellularStatesPlot(sample = seurat_obj,
                                        input_gene_list = gene_set,
                                        x1 = "A",
                                        y1 = "C",

@@ -195,16 +195,16 @@ a continuous variable (same as Y axis or different) or a categorical one (same a
     # Consult the full documentation in https://enblacar.github.io/SCpubr-book/
 
     # Define your Seurat object.
-    sample <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
+    seurat_obj <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
 
     # Geyser plot with categorical color scale.
-    p <- SCpubr::do_StripPlot(sample = sample,
+    p <- SCpubr::do_StripPlot(sample = seurat_obj,
                               features = "nCount_RNA",
                               scale_type = "categorical")
     p
 
     # Geyser plot with continuous color scale.
-    p <- SCpubr::do_StripPlot(sample = sample,
+    p <- SCpubr::do_StripPlot(sample = seurat_obj,
                               features = "nCount_RNA",
                               scale_type = "continuous")
 

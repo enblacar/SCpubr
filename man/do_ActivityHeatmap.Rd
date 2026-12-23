@@ -182,15 +182,15 @@ Major contributions to this function:
     # Consult the full documentation in https://enblacar.github.io/SCpubr-book/
     
     # Define your Seurat object.
-    sample <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
+    seurat_obj <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
     
     # Genes have to be unique.
-    genes <- list("A" = rownames(sample)[1:5],
-                  "B" = rownames(sample)[6:10],
-                  "C" = rownames(sample)[11:15])
+    genes <- list("A" = rownames(seurat_obj)[1:5],
+                  "B" = rownames(seurat_obj)[6:10],
+                  "C" = rownames(seurat_obj)[11:15])
     
     # Default parameters.
-    p <- SCpubr::do_ActivityHeatmap(sample = sample,
+    p <- SCpubr::do_ActivityHeatmap(sample = seurat_obj,
                                     input_gene_list = genes,
                                     nbin = 1,
                                     ctrl = 5,

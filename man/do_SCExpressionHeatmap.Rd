@@ -192,10 +192,10 @@ This function is heavily inspired by \strong{\code{\link[Seurat]{DoHeatmap}}}.
     # Consult the full documentation in https://enblacar.github.io/SCpubr-book/
     
     # Define your Seurat object.
-    sample <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
+    seurat_obj <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
     
-    p <- SCpubr::do_SCExpressionHeatmap(sample = sample,
-                                        features = rownames(sample)[1:2],
+    p <- SCpubr::do_SCExpressionHeatmap(sample = seurat_obj,
+                                        features = rownames(seurat_obj)[1:2],
                                         subsample = NA)
     p
     

@@ -909,6 +909,54 @@ if (base::isFALSE(dep_check[["utils"]])){
   
 }
 
+testthat::test_that("docs: examples do not mask base::sample", {
+  pkg_root <- testthat::test_path("..", "..")
+  man_dir <- file.path(pkg_root, "man")
+  rd_db <- if (dir.exists(man_dir)) {
+    tools::Rd_db(dir = pkg_root)
+  } else {
+    tools::Rd_db(package = "SCpubr")
+  }
+  testthat::expect_true(length(rd_db) > 0)
+
+  shadowing_rds <- character()
+  for (rd_name in names(rd_db)) {
+    tf <- tempfile(fileext = ".R")
+    on.exit(unlink(tf), add = TRUE)
+    tools::Rd2ex(rd_db[[rd_name]], out = tf, commentDonttest = FALSE)
+    if (!file.exists(tf)) next
+    pd <- utils::getParseData(parse(tf, keep.source = TRUE))
+    if (any(pd$token == "SYMBOL" & pd$text == "sample")) {
+      shadowing_rds <- c(shadowing_rds, rd_name)
+    }
+    unlink(tf)
+  }
+  testthat::expect_equal(shadowing_rds, character())
+
+  examples_dir <- file.path(man_dir, "examples")
+  if (dir.exists(examples_dir)) {
+    ex_files <- list.files(examples_dir, pattern = "[.]R$", full.names = TRUE)
+    commented_assigns <- vapply(
+      ex_files,
+      function(f) any(grepl("^\\s*#\\s*sample\\s*<-", readLines(f, warn = FALSE))),
+      logical(1)
+    )
+    testthat::expect_equal(basename(ex_files[commented_assigns]), character())
+  }
+
+  tf_dim <- tempfile(fileext = ".R")
+  on.exit(unlink(tf_dim), add = TRUE)
+  tools::Rd2ex(rd_db[["do_DimPlot.Rd"]], out = tf_dim, commentDonttest = FALSE)
+  assign_line <- grep("<-\\s*readRDS", readLines(tf_dim, warn = FALSE), value = TRUE)[1]
+  testthat::expect_true(length(assign_line) == 1 && !is.na(assign_line))
+
+  ex_env <- new.env(parent = baseenv())
+  ex_env$system.file <- system.file
+  eval(parse(text = assign_line), envir = ex_env)
+  testthat::expect_false(exists("sample", envir = ex_env, inherits = FALSE))
+  testthat::expect_length(do.call(get("sample", envir = ex_env), list(1:5, 2)), 2)
+})
+
 
 
 

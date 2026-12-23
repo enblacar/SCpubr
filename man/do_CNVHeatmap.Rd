@@ -174,7 +174,7 @@ Display CNV scores from inferCNV as Feature Plots.
     # own and you have access to the output object.
 
     # Define your Seurat object.
-    sample <- readRDS(system.file("extdata/seurat_dataset_example.rds",
+    seurat_obj <- readRDS(system.file("extdata/seurat_dataset_example.rds",
                                   package = "SCpubr"))
 
     # Define your inferCNV object.
@@ -185,7 +185,7 @@ Display CNV scores from inferCNV as Feature Plots.
     chromosome_locations = SCpubr::human_chr_locations
 
     # Compute for a all chromosomes.
-    p <- SCpubr::do_CNVHeatmap(sample = sample,
+    p <- SCpubr::do_CNVHeatmap(sample = seurat_obj,
                                           infercnv_object = infercnv_object,
                                           using_metacells = FALSE,
                                           chromosome_locations = chromosome_locations)

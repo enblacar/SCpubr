@@ -6,13 +6,13 @@
     # Consult the full documentation in https://enblacar.github.io/SCpubr-book/
 
     # Define your Seurat object.
-    sample <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
+    seurat_obj <- readRDS(system.file("extdata/seurat_dataset_example.rds", package = "SCpubr"))
 
     # Retrieve DE genes.
     de_genes <- readRDS(system.file("extdata/de_genes_example.rds", package = "SCpubr"))
 
     # Generate a volcano plot.
-    p <- SCpubr::do_VolcanoPlot(sample = sample,
+    p <- SCpubr::do_VolcanoPlot(sample = seurat_obj,
                                 de_genes = de_genes)
     p
 
